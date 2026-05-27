@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { DEFAULT_DISCIPLINES, type Discipline, type Topic, type TopicStatus } from "./disciplines";
+import { type Flashcard, getNextReviewDate, advanceFlashcard } from "./flashcards";
 
 export type Goal = "fechar" | "revisar" | "manutencao";
 export type Weekday = "seg" | "ter" | "qua" | "qui" | "sex" | "sab" | "dom";
@@ -61,6 +62,7 @@ export interface AppState {
   disciplines: Discipline[];
   sessions: StudySession[];
   redacoes: RedacaoEntry[];
+  flashcards: Flashcard[];
 }
 
 const KEY = "mentor-pmes-v2";
@@ -71,6 +73,7 @@ const initial: AppState = {
   disciplines: DEFAULT_DISCIPLINES,
   sessions: [],
   redacoes: [],
+  flashcards: [],
 };
 
 function addDaysISO(days: number): string {
@@ -113,6 +116,7 @@ function load(): AppState {
     parsed.disciplines = backfillTopics(parsed.disciplines);
     if (!parsed.sessions) parsed.sessions = [];
     if (!parsed.redacoes) parsed.redacoes = [];
+    if (!parsed.flashcards) parsed.flashcards = [];
     if (!parsed.onboarding) parsed.onboarding = initial.onboarding;
     if (!parsed.onboarding.redacaoDays) parsed.onboarding.redacaoDays = ["sab"];
     return parsed;
@@ -278,6 +282,51 @@ export function useAppState() {
     persist();
   }, []);
 
+  const createFlashcard = useCallback(
+    (front: string, back: string, discipline: string, topic?: string, difficulty = "médio" as const) => {
+      const flashcard: Flashcard = {
+        id: `fc-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        front,
+        back,
+        discipline,
+        topic,
+        difficulty,
+        createdAt: new Date().toISOString().slice(0, 10),
+        nextReview: new Date().toISOString().slice(0, 10),
+        reviewStage: 0,
+        totalReviews: 0,
+      };
+      memState = { ...memState, flashcards: [flashcard, ...memState.flashcards] };
+      persist();
+      return flashcard;
+    },
+    []
+  );
+
+  const reviewFlashcard = useCallback(
+    (flashcardId: string, difficulty: "fácil" | "médio" | "difícil") => {
+      const flashcard = memState.flashcards.find((f) => f.id === flashcardId);
+      if (!flashcard) return;
+
+      const updated = advanceFlashcard(flashcard, difficulty);
+      memState = {
+        ...memState,
+        flashcards: memState.flashcards.map((f) => (f.id === flashcardId ? updated : f)),
+      };
+      persist();
+      return updated;
+    },
+    []
+  );
+
+  const deleteFlashcard = useCallback((flashcardId: string) => {
+    memState = {
+      ...memState,
+      flashcards: memState.flashcards.filter((f) => f.id !== flashcardId),
+    };
+    persist();
+  }, []);
+
   return {
     state: memState,
     hydrated,
@@ -288,6 +337,9 @@ export function useAppState() {
     markReviewedExternally,
     addRedacao,
     reset,
+    createFlashcard,
+    reviewFlashcard,
+    deleteFlashcard,
   };
 }
 

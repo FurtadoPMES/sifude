@@ -9,6 +9,7 @@ import {
   CalendarRange,
   BarChart3,
   Target,
+  RotateCcw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ClientOnly } from "./ClientOnly";
@@ -19,6 +20,7 @@ const nav = [
   { to: "/cronograma", label: "Cronograma", icon: CalendarDays },
   { to: "/semana", label: "Semana", icon: CalendarRange },
   { to: "/mes", label: "Mês", icon: BarChart3 },
+  { to: "/revisao", label: "Revisão", icon: RotateCcw },
   { to: "/ate-prova", label: "Até a prova", icon: Target },
   { to: "/disciplinas", label: "Disciplinas", icon: BookOpen },
   { to: "/onboarding", label: "Configurações", icon: Settings },

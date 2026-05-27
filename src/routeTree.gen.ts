@@ -18,6 +18,9 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CronogramaRouteImport } from './routes/cronograma'
 import { Route as AteProvaRouteImport } from './routes/ate-prova'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RevisaoIndexRouteImport } from './routes/revisao/index'
+import { Route as RevisaoRevisarRouteImport } from './routes/revisao/revisar'
+import { Route as RevisaoResultadoRouteImport } from './routes/revisao/resultado'
 
 const SemanaRoute = SemanaRouteImport.update({
   id: '/semana',
@@ -64,6 +67,21 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RevisaoIndexRoute = RevisaoIndexRouteImport.update({
+  id: '/revisao/',
+  path: '/revisao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisaoRevisarRoute = RevisaoRevisarRouteImport.update({
+  id: '/revisao/revisar',
+  path: '/revisao/revisar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisaoResultadoRoute = RevisaoResultadoRouteImport.update({
+  id: '/revisao/resultado',
+  path: '/revisao/resultado',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +93,9 @@ export interface FileRoutesByFullPath {
   '/mes': typeof MesRoute
   '/onboarding': typeof OnboardingRoute
   '/semana': typeof SemanaRoute
+  '/revisao/resultado': typeof RevisaoResultadoRoute
+  '/revisao/revisar': typeof RevisaoRevisarRoute
+  '/revisao/': typeof RevisaoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +107,9 @@ export interface FileRoutesByTo {
   '/mes': typeof MesRoute
   '/onboarding': typeof OnboardingRoute
   '/semana': typeof SemanaRoute
+  '/revisao/resultado': typeof RevisaoResultadoRoute
+  '/revisao/revisar': typeof RevisaoRevisarRoute
+  '/revisao': typeof RevisaoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +122,9 @@ export interface FileRoutesById {
   '/mes': typeof MesRoute
   '/onboarding': typeof OnboardingRoute
   '/semana': typeof SemanaRoute
+  '/revisao/resultado': typeof RevisaoResultadoRoute
+  '/revisao/revisar': typeof RevisaoRevisarRoute
+  '/revisao/': typeof RevisaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +138,9 @@ export interface FileRouteTypes {
     | '/mes'
     | '/onboarding'
     | '/semana'
+    | '/revisao/resultado'
+    | '/revisao/revisar'
+    | '/revisao/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +152,9 @@ export interface FileRouteTypes {
     | '/mes'
     | '/onboarding'
     | '/semana'
+    | '/revisao/resultado'
+    | '/revisao/revisar'
+    | '/revisao'
   id:
     | '__root__'
     | '/'
@@ -133,6 +166,9 @@ export interface FileRouteTypes {
     | '/mes'
     | '/onboarding'
     | '/semana'
+    | '/revisao/resultado'
+    | '/revisao/revisar'
+    | '/revisao/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +181,9 @@ export interface RootRouteChildren {
   MesRoute: typeof MesRoute
   OnboardingRoute: typeof OnboardingRoute
   SemanaRoute: typeof SemanaRoute
+  RevisaoResultadoRoute: typeof RevisaoResultadoRoute
+  RevisaoRevisarRoute: typeof RevisaoRevisarRoute
+  RevisaoIndexRoute: typeof RevisaoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +251,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/revisao/': {
+      id: '/revisao/'
+      path: '/revisao'
+      fullPath: '/revisao/'
+      preLoaderRoute: typeof RevisaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revisao/revisar': {
+      id: '/revisao/revisar'
+      path: '/revisao/revisar'
+      fullPath: '/revisao/revisar'
+      preLoaderRoute: typeof RevisaoRevisarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revisao/resultado': {
+      id: '/revisao/resultado'
+      path: '/revisao/resultado'
+      fullPath: '/revisao/resultado'
+      preLoaderRoute: typeof RevisaoResultadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +285,9 @@ const rootRouteChildren: RootRouteChildren = {
   MesRoute: MesRoute,
   OnboardingRoute: OnboardingRoute,
   SemanaRoute: SemanaRoute,
+  RevisaoResultadoRoute: RevisaoResultadoRoute,
+  RevisaoRevisarRoute: RevisaoRevisarRoute,
+  RevisaoIndexRoute: RevisaoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
